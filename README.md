@@ -43,6 +43,6 @@ In a live browser check, the demo resumed at a pending consequence after a refre
 
 ## Scope and limitations
 
-This is an AI-assisted educational prototype. AI tools helped draft scenarios, generate code, refine the interface and write tests. The scenarios are fictional. The software checks verify behaviour only. The content has not been clinically validated and must not guide real care or certify competency. Reference links provide context and do not imply endorsement.
+This is an AI-assisted educational prototype. The scenarios are fictional. The software checks verify behaviour only. The content has not been clinically validated and must not guide real care or certify competency. Reference links provide context and do not imply endorsement.
 
 The app has no backend or cross-device sync. Anyone can inspect the answer key in the source. No real resident information is needed. The videos and course materials are excluded from this repository.
