@@ -6,6 +6,14 @@ Watching a lesson is different from deciding what to do first. I wanted learners
 
 Open the simulator and choose **Try the 3-step demo**. Read a fluid chart, respond to a change in a resident’s condition and choose what to include in a handover. The report shows each choice, the reasoning behind the suggested response and any high-confidence mistakes.
 
+## Inside the simulator
+
+| Reading a chart | Reviewing a sample attempt |
+| --- | --- |
+| [![Fluid intake chart and first decision](shift-chart.jpg)](shift-chart.jpg) | [![Shift report with a missed topic and confidence feedback](shift-feedback.jpg)](shift-feedback.jpg) |
+
+[View the phone layout](shift-phone.jpg)
+
 ## How it works
 
 - **Full shift** draws three scenarios from each of ten topics. The question bank holds 90 scenarios. The simulator shuffles the choices while keeping each one tied to its original answer.
@@ -30,6 +38,8 @@ Download and extract the repository, then open `index.html` in a browser with Ja
 | `mobile-check.html` | Adjustable viewport for manual checks over HTTP |
 
 Run `node test.cjs` with Node 20 or newer. The tests check the question bank, 1,000 seeded shifts, all 64 demo answer combinations, scoring, recovery after a consequence, history and retries. They use a small simulated browser environment.
+
+In a live browser check, the demo resumed at a pending consequence after a refresh. A sample run with one deliberate error produced a score of 2/3 and a follow-up drill in the missed topic. The chart screen had no horizontal page overflow at frame widths of 320, 390, 768 and 1024 pixels.
 
 ## Scope and limitations
 
