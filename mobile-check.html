@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Viewport check</title>
+<style>body{background:#eef2f6;font:16px system-ui;margin:12px}iframe{border:0;display:block;max-width:100%}p{margin:6px}</style>
+<label>Width <select id="width"><option>320</option><option selected>390</option><option>768</option><option>1024</option></select></label><p id="result" role="status">Checking layout</p>
+<iframe title="Simulator" src="index.html" width="390" height="844"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+document.querySelector('select').onchange=e=>frame.width=e.target.value;
+frame.onload=()=>{
+ const doc=frame.contentDocument;
+ function measure(){
+  const width=doc.documentElement.clientWidth;
+  const overflow=doc.documentElement.scrollWidth-width;
+  document.getElementById('result').textContent=width+'px viewport · '+overflow+'px horizontal overflow';
+ }
+ new ResizeObserver(measure).observe(doc.body);
+ new MutationObserver(measure).observe(doc.body,{subtree:true,attributes:true,childList:true});
+ measure();
+};
+</script></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NZ Care Shift Simulator | Decision practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">NZ Care Shift Simulator<small>Decision practice · V6</small></div>
+    <button class="pill" onclick="home()">Home</button>
+  </div>
+
+  <noscript><div class="card nojs"><h1>JavaScript is disabled in this preview.</h1><p class="muted">The adaptive shuffle engine needs JavaScript. Enable JavaScript to continue.</p></div></noscript>
+
+  <section id="landing" class="card">
+
+    <div class="eyebrow">Aged care · New Zealand</div>
+    <h1>What would you do next?</h1>
+    <p class="muted">Read the handover, weigh up four actions and decide which comes first. At the end of the shift, compare your choices with the explanations and see where your confidence matched your decisions.</p>
+    <div class="preview"><div><b>Short shift</b><span>Three decisions with charts and a handover</span></div>
+    <button class="btn" onclick="startAttempt('preview')">Try the 3-step demo</button></div>
+    <div id="resumeArea" class="notice hidden"></div>
+    <h2>Full shift</h2>
+    <p class="muted">Each shift draws 30 scenarios from a bank of 90, covering ten topics. Answers are shuffled each time.</p>
+    <div class="grid">
+      <div class="mini"><b>Assessment</b><span>Make decisions on your own. Some choices show how the situation develops.</span><button class="btn" onclick="startAttempt('assessment')">Start assessment</button></div>
+      <div class="mini"><b>Study</b><span>Open a care map when you need a hint. Review your answers at the end.</span><button class="btn secondary" onclick="startAttempt('study')">Start study shift</button></div>
+    </div>
+    <div class="navrow">
+      <button class="btn secondary" onclick="showPanel('handover')">Read handover</button>
+      <button class="btn secondary" onclick="showPanel('maps')">Care maps</button>
+    </div>
+    <div class="notice">Fictional scenarios for practice only. This AI-assisted prototype has not been clinically validated. Follow your workplace procedures and clinical guidance for real situations.</div>
+    <p class="small">Progress and the last ten results stay in this browser when local storage is available. Starting another shift replaces your unfinished attempt.</p>
+    <div id="weakArea" class="notice hidden"></div>
+    <div class="card" style="padding:14px;margin-top:16px"><b>Attempt history</b><div id="history" class="history" style="margin-top:8px"></div></div>
+  </section>
+
+  <section id="handover" class="card hidden">
+    <div class="eyebrow">06:55 • handover board</div><h1>Know the people before the shift starts.</h1>
+    <p class="muted">These resident baselines stay consistent across attempts. Good judgement often depends on noticing what is different from the person’s usual state.</p>
+    <div id="residentGrid" class="grid"></div>
+    <div class="navrow"><button class="btn secondary" onclick="home()">Back</button><button class="btn" onclick="startAttempt('assessment')">Start shift</button></div>
+  </section>
+
+  <section id="maps" class="card hidden">
+    <div class="eyebrow">Care maps • order matters</div><h1>Use a pathway instead of guessing.</h1>
+    <p class="muted">These are memory maps, not replacements for the person’s care plan, your training, employer procedures or RN/clinician direction.</p>
+    <div id="mapList"></div>
+    <div class="navrow"><button class="btn secondary" onclick="state.idx && state.idx===state.questions.length ? showPanel('results') : home()">Back</button><button class="btn" onclick="startAttempt('study')">Start study shift</button></div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="eyebrow" id="qEyebrow"></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <h1 id="qTitle"></h1>
+    <div class="tags" id="qTags"></div>
+    <div id="qVisual"></div>
+    <div class="scene" id="qScene"></div>
+    <div class="question" id="qPrompt"></div>
+    <div class="choices" id="choices"></div>
+    <div id="confidenceWrap" class="hidden">
+      <div class="small" style="margin-top:13px">How confident are you?</div>
+      <div class="confidence" id="confidence">
+        <button class="confbtn" data-v="low">Low</button>
+        <button class="confbtn" data-v="medium">Medium</button>
+        <button class="confbtn" data-v="high">High</button>
+      </div>
+    </div>
+    <div class="navrow">
+      <button class="btn secondary" id="mapBtn" onclick="showStudyMap()">Care map</button>
+      <button class="btn" id="nextBtn" disabled onclick="advance()">Continue shift</button>
+    </div>
+    <p class="small">No correct/incorrect feedback is shown during the shift. Your choice is locked when you continue.</p>
+  </section>
+
+  <section id="branch" class="card branchbox hidden">
+    <div class="eyebrow">Shift consequence</div><h1 id="branchTitle">The situation develops</h1>
+    <div class="scene" id="branchText"></div>
+    <p class="muted">You can review this decision at the end of the shift.</p>
+    <div class="navrow"><span></span><button class="btn" onclick="continueAfterBranch()">Continue shift</button></div>
+  </section>
+
+  <section id="results" class="card hidden">
+    <div class="eyebrow">17:00 • end-of-shift debrief</div><h1>Your shift report</h1>
+    <div id="resultSummary"></div>
+    <div class="scoregrid" id="scoreGrid"></div>
+    <h2>Domain performance</h2><div id="domainBars"></div>
+    <div class="notice" id="confidenceNote"></div>
+    <div class="navrow">
+      <button class="btn" onclick="newAttempt()">New full shift</button>
+      <button class="btn secondary" id="weakBtn" onclick="startWeakDrill()">Retry weak areas</button>
+      <button class="btn secondary" onclick="downloadReport()">Download report</button>
+      <button class="btn secondary" onclick="showPanel('maps')">Review care maps</button>
+
+    </div>
+    <h2 style="margin-top:24px">Decision-by-decision debrief</h2>
+    <div id="debriefList"></div>
+    <div class="navrow"><button class="btn" onclick="newAttempt()">New full shift</button></div>
+  </section>
+
+  <section id="sourcePanel" class="card hidden"></section>
+</div>
+<script src="scenarios.js"></script>
+<script src="simulator.js"></script>
+</body></html>
